@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CidadãoSeguro | Sistema de Denúncias</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <h1>Cidadão<span>Seguro</span></h1>
+        <p>Canal Oficial de Proteção</p>
+      </div>
+    </a>
+    <div class="header-badge">
+      <div class="dot-pulse"></div>
+      Anonimato Garantido
+    </div>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="hero-label">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+      <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M6 3.5v3M6 8.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    Sistema Seguro e Confidencial
+  </div>
+  <h2>Sua voz protege a<br><em>comunidade</em></h2>
+  <p>Registre denúncias de forma anônima e acompanhe o andamento da investigação pelo protocolo gerado.</p>
+  <div class="trust-row">
+    <div class="trust-pill">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12">
+        <path d="M6 1L1.5 3v4c0 2.5 2 4 4.5 4.5C8.5 11 10.5 9.5 10.5 7V3L6 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      Dados Criptografados
+    </div>
+    <div class="trust-pill">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12">
+        <circle cx="6" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M1.5 10.5c0-2.2 2-4 4.5-4s4.5 1.8 4.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Identidade Protegida
+    </div>
+    <div class="trust-pill">
+      <svg width="12" height="12" fill="none" viewBox="0 0 12 12">
+        <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Protocolo de Acompanhamento
+    </div>
+  </div>
+</section>
+
+
+<main class="main">
+
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('report', this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15">
+        <path d="M3 2h9a1 1 0 011 1v9a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M5 5h5M5 7.5h5M5 10h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      Nova Denúncia
+    </button>
+    <button class="tab-btn" onclick="switchTab('status', this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15">
+        <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M7.5 4.5v3.25l2 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Acompanhar Protocolo
+    </button>
+  </div>
+
+
+  <div id="report-view" class="tab-content active">
+
+
+    <div class="stepper" id="stepperEl">
+      <div class="step-item current" id="si-1">
+        <div class="step-num">1</div>
+        <div class="step-label">Categoria</div>
+      </div>
+      <div class="step-connector" id="sc-1"></div>
+      <div class="step-item" id="si-2">
+        <div class="step-num">2</div>
+        <div class="step-label">Localização</div>
+      </div>
+      <div class="step-connector" id="sc-2"></div>
+      <div class="step-item" id="si-3">
+        <div class="step-num">3</div>
+        <div class="step-label">Relato</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="denunciaForm" novalidate>
+
+
+        <div class="form-step active" id="step-1">
+          <div class="card-body">
+            <div class="step-heading">O que deseja denunciar?</div>
+            <div class="step-sub">Selecione a categoria que melhor descreve a ocorrência.</div>
+            <div class="cat-grid" id="categoryGrid"></div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary" onclick="goToStep(2)">
+              Próximo
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+                <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+
+        <div class="form-step" id="step-2">
+          <div class="card-body">
+            <div class="step-heading">Onde ocorreu?</div>
+            <div class="step-sub">Informe a localização dos fatos para direcionar a ocorrência.</div>
+            <div class="field-group">
+              <div class="field">
+                <label>Bairro <span class="required-dot"></span></label>
+                <input type="text" id="bairro" placeholder="Nome do bairro" autocomplete="off">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Rua / Avenida</label>
+                  <input type="text" id="rua" placeholder="Opcional">
+                </div>
+                <div class="field">
+                  <label>Número</label>
+                  <input type="text" id="numero" placeholder="Opcional">
+                </div>
+              </div>
+              <div class="field">
+                <label>Ponto de Referência</label>
+                <input type="text" id="referencia" placeholder="Ex: Próximo à escola, ao lado do mercado...">
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-ghost" onclick="goToStep(1)">
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+                <path d="M11 7H3M7 3L3 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Voltar
+            </button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(3)">
+              Continuar
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+                <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+
+        <div class="form-step" id="step-3">
+          <div class="card-body">
+            <div class="step-heading">Relato e Evidências</div>
+            <div class="step-sub">Descreva os fatos e anexe provas, se disponíveis.</div>
+            <div class="info-box">
+              <div class="info-box-icon">🔒</div>
+              <p>Suas informações são protegidas. Não inclua dados que possam te identificar sem necessidade.</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Descrição Detalhada <span class="required-dot"></span></label>
+                <textarea id="descricao" rows="5" placeholder="Descreva o que aconteceu com o máximo de detalhes: datas, horários, pessoas envolvidas..."></textarea>
+              </div>
+              <div class="field">
+                <label>Evidências (Fotos, Vídeos, Documentos)</label>
+                <div class="upload-zone" id="dropzone">
+                  <input type="file" id="fileInput" hidden multiple accept="image/*,video/*,.pdf">
+                  <div class="upload-zone-icon">📁</div>
+                  <div class="upload-zone-title"><span>Clique para enviar</span> ou arraste aqui</div>
+                  <div class="upload-zone-sub">PNG, JPG, MP4, PDF — máx. 3 arquivos · 10 MB cada</div>
+                </div>
+                <div class="file-list" id="fileList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-ghost" onclick="goToStep(2)">
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+                <path d="M11 7H3M7 3L3 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Voltar
+            </button>
+            <button type="submit" class="btn btn-success btn-lg">
+              <svg width="15" height="15" fill="none" viewBox="0 0 15 15">
+                <path d="M2.5 7.5l3.5 3.5 6.5-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Gerar Protocolo
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+
+  <div id="status-view" class="tab-content">
+    <div class="card">
+      <div class="search-section">
+        <div class="search-eyebrow">
+          <svg width="11" height="11" fill="none" viewBox="0 0 11 11">
+            <circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M5.5 3.5v2.5M5.5 7.5h.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          Consulta de Protocolo
+        </div>
+        <div class="search-title">Acompanhar Denúncia</div>
+        <div class="search-desc">Insira o código do protocolo recebido ao registrar sua denúncia para verificar o andamento da investigação.</div>
+        <div class="search-input-row">
+          <input type="text" id="inputBusca" placeholder="Ex: DS-4674" maxlength="10">
+          <button class="btn btn-primary" onclick="buscarProtocolo()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+              <circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M9 9l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Buscar
+          </button>
+        </div>
+        <div id="resultadoBusca"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
